@@ -137,14 +137,18 @@
       }
     };
     var cached = null;
-    try { cached = sessionStorage.getItem('visitor-count-v2'); } catch (e) {}
+    try { cached = sessionStorage.getItem('visitor-count-v3'); } catch (e) {}
     if (cached) showCount(parseInt(cached, 10));
     else {
-      fetch('https://hitscounter.dev/api/hit?output=json&url=' + encodeURIComponent('https://0x4rc4n3.vercel.app'), { credentials: 'omit' })
+      fetch('/api/visitors', { credentials: 'omit' })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('counter unavailable')); })
+        .catch(function () {
+          return fetch('https://hitscounter.dev/api/hit?output=json&url=' + encodeURIComponent('https://0x4rc4n3.vercel.app'), { credentials: 'omit' })
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('counter unavailable')); });
+        })
         .then(function (d) {
           showCount(d && d.total_hits);
-          try { sessionStorage.setItem('visitor-count-v2', String(d.total_hits)); } catch (e) {}
+          try { sessionStorage.setItem('visitor-count-v3', String(d.total_hits)); } catch (e) {}
         })
         .catch(function () { /* stay hidden, no fake count */ });
     }
