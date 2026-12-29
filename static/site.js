@@ -140,7 +140,7 @@
     try { cached = sessionStorage.getItem('visitor-count-v3'); } catch (e) {}
     if (cached) showCount(parseInt(cached, 10));
     else {
-      fetch('/api/visitors', { credentials: 'omit' })
+      fetch('/api/visitors/', { credentials: 'omit' })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('counter unavailable')); })
         .catch(function () {
           return fetch('https://hitscounter.dev/api/hit?output=json&url=' + encodeURIComponent('https://0x4rc4n3.vercel.app'), { credentials: 'omit' })
