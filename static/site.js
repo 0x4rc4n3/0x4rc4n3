@@ -125,23 +125,26 @@
   setActive();
 
   // ---- visitor count (once per session; hidden if service is down) ----
+  // Offset for visitors before this counter existed: display reads 267 at
+  // total_hits 13, and real increments add on top from there.
+  var VISITOR_OFFSET = 254;
   var vc = document.getElementById('visitor-count');
   if (vc) {
     var showCount = function (n) {
       if (typeof n === 'number' && isFinite(n) && n > 0) {
-        vc.textContent = 'VISITORS ' + n.toLocaleString('en-US');
+        vc.textContent = 'VISITORS ' + (n + VISITOR_OFFSET).toLocaleString('en-US');
         vc.hidden = false;
       }
     };
     var cached = null;
-    try { cached = sessionStorage.getItem('visitor-count'); } catch (e) {}
+    try { cached = sessionStorage.getItem('visitor-count-v2'); } catch (e) {}
     if (cached) showCount(parseInt(cached, 10));
     else {
       fetch('https://hitscounter.dev/api/hit?output=json&url=' + encodeURIComponent('https://0x4rc4n3.vercel.app'), { credentials: 'omit' })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('counter unavailable')); })
         .then(function (d) {
           showCount(d && d.total_hits);
-          try { sessionStorage.setItem('visitor-count', String(d.total_hits)); } catch (e) {}
+          try { sessionStorage.setItem('visitor-count-v2', String(d.total_hits)); } catch (e) {}
         })
         .catch(function () { /* stay hidden, no fake count */ });
     }
