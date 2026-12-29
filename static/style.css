@@ -223,3 +223,19 @@ footer a{text-decoration:none;padding:8px 6px}
 .crumb a{padding:10px 2px}
 input,textarea{padding:11px 10px}
 footer a{padding:12px 6px}
+
+/* ---- mobile jump path: right-side vertical line with section points ---- */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#about,#skills,#experience,#education,#certifications{scroll-margin-top:84px}
+.jump-path{position:fixed;right:4px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:2px;padding:8px 0}
+.jump-path:before{content:"";position:absolute;right:12px;top:14px;bottom:14px;width:2px;background:var(--ink);opacity:.55}
+.jump-path a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:38px;padding:4px 2px 4px 6px;text-decoration:none}
+.jump-label{font:7px/1.3 var(--font-display);letter-spacing:0;padding:4px 5px;background:#dcdcdc;border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);opacity:.82}
+.jump-dot{flex:none;width:11px;height:11px;margin-right:7px;background:#d6d6d6;border:2px solid var(--ink);box-shadow:1px 1px 0 #999}
+.jump-path a.active .jump-label{opacity:1;background:#c8c8c8;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 1px 1px 0 #999}
+.jump-path a.active .jump-dot{background:var(--ink);width:13px;height:13px;margin-right:6px}
+body:has(#site-search-view:not([hidden])) .jump-path{display:none}
+@media(max-width:900px){.wrap.has-jump{padding-right:84px}}
+@media(min-width:901px){.jump-path{right:10px;opacity:.9}.jump-label{font-size:8px}}
+@media print{.jump-path{display:none!important}}

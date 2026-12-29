@@ -145,7 +145,7 @@ const side = (b, showW = true, showB = true) =>
   (showW ? `<h2>Latest Work</h2>${works.slice(0, 4).map(w => card(w, 'works', b)).join('')}<a class="btn sm" href="${b}works/">All Works &gt;</a>` : '') +
   (showB && blogs.length ? `<h2 class="gap">Latest Blogs</h2>${blogs.slice(0, 4).map(x => card(x, 'blogs', b, true)).join('')}<a class="btn sm" href="${b}blogs/">All Blogs &gt;</a>` : '');
 
-function page({ title, desc, depth = 0, base, main, aside, archive = false, active = '', extraWrapClass = '', path: urlPath = '', image, imageAlt, type = 'website', jsonld = '', noindex = false }) {
+function page({ title, desc, depth = 0, base, main, aside, archive = false, active = '', extraWrapClass = '', path: urlPath = '', image, imageAlt, type = 'website', jsonld = '', noindex = false, jump = '' }) {
   const b = base ?? ('../'.repeat(depth) || './');
   const d = clip(desc || site.description, 200);
   const canonical = abs('/' + urlPath);
@@ -167,7 +167,7 @@ function page({ title, desc, depth = 0, base, main, aside, archive = false, acti
 <nav id="nav" aria-label="Main" hidden>${navItem('HOME', b, 'home')}${navItem('WORKS', `${b}works/`, 'works')}${navItem('BLOGS', `${b}blogs/`, 'blogs')}${navItem('CONTACT', `${b}contact/`, 'contact')}</nav><div class="site-search"><button class="btn search-toggle" id="search-toggle" type="button" aria-expanded="false" aria-controls="site-search-panel" aria-label="Open site search"><span class="search-glyph" aria-hidden="true"></span></button><div class="search-panel" id="site-search-panel" hidden><label class="sr-only" for="site-search-input">Search the whole website</label><input id="site-search-input" type="search" autocomplete="off" spellcheck="false" data-index="${b}search-index.json" aria-controls="site-search-results"></div></div></header>
 <main id="site-search-view" class="site-search-view" hidden><p class="search-status" id="site-search-status" role="status" aria-live="polite"></p><div class="search-results" id="site-search-results"></div></main>
 <div id="site-content" class="wrap${archive ? ' archive-wrap' : ''}${extraWrapClass ? ` ${extraWrapClass}` : ''}"><main id="main" class="${archive ? 'archive' : ''}">${main}</main>${!archive && aside ? `<aside aria-label="More from ${esc(site.name)}">${aside}</aside>` : ''}</div>
-<footer><span>${esc(site.name)} · ${esc(site.role)}</span><a href="${b}contact/">CONTACT</a></footer>
+${jump}<footer><span>${esc(site.name)} · ${esc(site.role)}</span><a href="${b}contact/">CONTACT</a></footer>
 <script src="${b}site.js?v=${assetVersion}" defer></script></body></html>`;
   return fix(html, b);
 }
@@ -190,7 +190,8 @@ const homeLinks = [
 const entry = e => `<p class="exp"><strong>${esc(e.title)} | ${esc(e.org)}</strong>${e.desc ? `<br>${esc(e.desc)}` : ''}</p>`;
 
 write('index.html', page({
-  title: site.homeTitle || `${site.name} | ${site.role} Portfolio`, desc: site.description, depth: 0, active: 'home', path: '', aside: side('./'),
+  title: site.homeTitle || `${site.name} | ${site.role} Portfolio`, desc: site.description, depth: 0, active: 'home', path: '', aside: side('./'), extraWrapClass: 'has-jump',
+  jump: `<nav class="jump-path" aria-label="Jump to section">${[['about','ABOUT'],['skills','SKILLS'],['experience','EXP'],['education','EDU'],['certifications','CERTS']].map(([id,label]) => `<a href="#${id}" data-jump="${id}"><span class="jump-label">${label}</span><span class="jump-dot" aria-hidden="true"></span></a>`).join('')}</nav>`,
   jsonld: ld({
     '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: SITE + '/', image: abs(site.photo), jobTitle: site.role, description: site.description,
     sameAs, alumniOf: { '@type': 'CollegeOrUniversity', name: 'Khwaja Fareed University of Engineering and IT' },
@@ -199,11 +200,11 @@ write('index.html', page({
   main:
 `<div class="hero"><img class="photo" src="${esc(site.photo)}" alt="Portrait of ${esc(site.name)}" width="180" height="270" fetchpriority="high"><div><h1 class="name">${esc(site.name)}</h1><div class="role">${esc(site.role)}</div></div></div>
 <p class="links">${homeLinks}</p>
-<h2>About Me</h2>${site.about.map(p => `<p>${inl(p)}</p>`).join('')}
-<h2>${esc(site.skillsTitle)}</h2>${site.skills.map(s => `<p><strong>${esc(s.label)}:</strong> ${esc(s.value)}</p>`).join('')}
-<h2>${esc(site.experienceTitle)}</h2>${site.experience.map(entry).join('')}
-${site.education?.length ? `<h2>${esc(site.educationTitle || 'Education')}</h2>${site.education.map(entry).join('')}` : ''}
-<h2>${esc(site.extrasTitle)}</h2>${site.extras.map(e => `<p><strong>${esc(e.label)}:</strong> ${esc(e.text)}</p>`).join('')}`,
+<h2 id="about">About Me</h2>${site.about.map(p => `<p>${inl(p)}</p>`).join('')}
+<h2 id="skills">${esc(site.skillsTitle)}</h2>${site.skills.map(s => `<p><strong>${esc(s.label)}:</strong> ${esc(s.value)}</p>`).join('')}
+<h2 id="experience">${esc(site.experienceTitle)}</h2>${site.experience.map(entry).join('')}
+${site.education?.length ? `<h2 id="education">${esc(site.educationTitle || 'Education')}</h2>${site.education.map(entry).join('')}` : ''}
+<h2 id="certifications">${esc(site.extrasTitle)}</h2>${site.extras.map(e => `<p><strong>${esc(e.label)}:</strong> ${esc(e.text)}</p>`).join('')}`,
 }));
 
 // ---------- Works ----------

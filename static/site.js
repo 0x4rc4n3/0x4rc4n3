@@ -102,3 +102,25 @@
   }
 
 })();
+
+// ---- jump path scroll-spy ----
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.jump-path a[data-jump]'));
+  if (!links.length) return;
+  var sections = links.map(function (a) { return document.getElementById(a.dataset.jump); }).filter(Boolean);
+  var setActive = function () {
+    var current = sections[0];
+    sections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= innerHeight * 0.45) current = sec; });
+    links.forEach(function (a) {
+      var on = current && a.dataset.jump === current.id;
+      a.classList.toggle('active', !!on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  };
+  var ticking = false;
+  addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { setActive(); ticking = false; }); }
+  }, { passive: true });
+  addEventListener('resize', setActive);
+  setActive();
+})();
