@@ -147,3 +147,20 @@
     }
   }
 })();
+
+// ---- header/footer heights -> CSS vars (jump path centres between them) ----
+(function () {
+  var header = document.querySelector('header');
+  var footer = document.querySelector('footer');
+  var setVars = function () {
+    if (header) document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    if (footer) document.documentElement.style.setProperty('--footer-h', footer.offsetHeight + 'px');
+  };
+  setVars();
+  addEventListener('resize', setVars);
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(setVars);
+    if (header) ro.observe(header);
+    if (footer) ro.observe(footer);
+  }
+})();

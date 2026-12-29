@@ -294,3 +294,17 @@ body:has(#site-search-view:not([hidden])) .jump-path{display:none}
 }
 
 .visitor-count{padding:12px 6px;white-space:nowrap}
+
+/* ---- sticky footer + jump path: 70% of space between header and footer, centred there ---- */
+:root{--header-h:68px;--footer-h:43px}
+body{padding-bottom:var(--footer-h)}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:10;margin-top:0}
+.jump-path{
+  top:calc(var(--header-h) + (100dvh - var(--header-h) - var(--footer-h)) * 0.15);
+  height:calc((100dvh - var(--header-h) - var(--footer-h)) * 0.70);
+  transform:none;justify-content:space-between;padding:2px 0;
+}
+@media(min-width:901px){
+  .wrap.has-jump{padding-right:124px}
+  .jump-path{right:24px}
+}
