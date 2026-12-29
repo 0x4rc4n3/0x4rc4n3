@@ -1,5 +1,5 @@
 ---
-title: "Rynex Eclipse CTF 2026"
+title: "Rynex Eclipse"
 type: DEPLOYED PLATFORM
 order: 5
 stack: CTFd, hardened VPS, Docker, Linux
