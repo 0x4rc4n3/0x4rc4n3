@@ -123,7 +123,7 @@ const resumeFile = site.resume && (resumeB64 || fs.existsSync(R('static', site.r
 if (site.resume && !resumeFile) console.warn(`note: resume "${site.resume}" not found in static/, so the download button is hidden`);
 if (resumeFile && !/\.pdf$/i.test(resumeFile)) console.warn('note: resume is not a .pdf file');
 const resumeName = site.name.trim().replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-Resume.pdf';
-const resumeBtn = (cls = 'btn sm') => resumeFile ? `<a class="${cls}" href="${esc(resumeFile)}" download="${esc(resumeName)}" type="application/pdf">DOWNLOAD RESUME</a>` : '';
+const resumeBtn = (cls = 'btn sm') => resumeFile ? `<a class="${cls}" href="${esc(resumeFile)}" download="${esc(resumeName)}" type="application/pdf">RESUME</a>` : '';
 const readMins = body => Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
 const ogDefault = abs(site.ogImage || site.photo);
 const ogFor = img => (img && !/\.svg$/i.test(img) ? abs(img) : null);
