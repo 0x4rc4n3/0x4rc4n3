@@ -196,3 +196,30 @@ nav.crumb{flex-direction:row;align-items:baseline}
 .site-result mark{background:var(--ink);color:var(--hi)}
 @media(max-width:900px){.site-search{right:14px;top:10px}.search-panel{right:36px}.site-search-view{padding:28px 16px 48px}}
 @media(max-width:560px){.site-search{right:10px;top:12px}.search-toggle{width:26px;height:26px}.search-glyph{width:12px;height:12px}.search-glyph:after{width:6px}.search-toggle[aria-expanded="true"] .search-glyph{width:14px;height:14px}.search-toggle[aria-expanded="true"] .search-glyph:before,.search-toggle[aria-expanded="true"] .search-glyph:after{left:0;top:6px;width:13px}.search-panel{width:min(132px,calc(100vw - 100px));right:29px}.search-panel input{height:25px;padding:3px 1px 4px;font-size:12px}.search-results{max-height:min(55vh,380px)}.site-result-title{font-size:9px}.contact-wrap label{font-size:13px}.site-search-view{padding:28px 10px 44px}}
+
+/* ---- glitch fixes (same retro theme): no truncation, real tap targets, static footer ---- */
+body{padding-bottom:0}
+footer{position:static;display:flex;justify-content:space-between;align-items:center;gap:16px;height:auto;min-height:0;padding:12px 18px;margin-top:auto;font:11px/1.5 var(--font-display)}
+footer a{text-decoration:none;padding:8px 6px}
+.btn.sm{padding:9px 12px;min-height:38px;display:inline-flex;align-items:center}
+.chips .btn.sm{padding:10px 12px;min-height:40px}
+.links .btn.sm{margin-top:0}
+.card{min-height:64px}
+.ctitle{overflow-wrap:anywhere}
+.excerpt{-webkit-line-clamp:3}
+.archive .work-card .impact{display:block;overflow:visible;white-space:normal;text-overflow:clip;font:11px/1.55 var(--font-body);text-transform:none;color:#333}
+.search-toggle{width:42px;height:42px}
+.site-search{top:3px}
+@media(max-width:560px){
+  .hero{margin-bottom:18px}
+  .hero+.links{margin-top:0}
+  .wrap,.archive-wrap{padding-bottom:36px}
+  .archive .work-card .impact{font-size:12px}
+  .search-toggle{width:40px;height:40px}
+  .site-search{top:6px}
+  footer{padding:10px 12px}
+}
+.btn{padding:8px 10px}
+.crumb a{padding:10px 2px}
+input,textarea{padding:11px 10px}
+footer a{padding:12px 6px}

@@ -2,14 +2,14 @@
 title: "ScatterID"
 type: CAPSTONE
 order: 1
-image: /uploads/scatterid-card.jpg
+image: /uploads/scatterid-card.svg
 stack: Python, TypeScript, ML-DSA-65 (FIPS 204), Hyperledger Fabric, HashiCorp Vault
 duration: Final-year capstone
 impact: Self-audited end-to-end PQC identity system; exhibited at KFUEIT Industrial Open House; public code, docs and audit history.
 link: https://github.com/0x4rc4n3/ScatterID
 website: https://www.scatterid.tech/
 imageAlt: ScatterID project card
-summary: Post-quantum credential verification framework that signs privacy-preserving commitments with ML-DSA-65 and anchors state on a permissioned ledger — without storing raw personal data centrally.
+summary: Self-audited capstone and reference implementation for post-quantum credential verification that that signs privacy-preserving commitments with ML-DSA-65 and anchors state on a permissioned ledger — without storing raw personal data centrally.
 ---
 ## The problem
 Centralized identity stores concentrate high-value personal data and become prime breach targets. ScatterID demonstrates how credentials can be issued and verified while keeping raw attributes off the server.

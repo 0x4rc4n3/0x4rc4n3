@@ -116,7 +116,10 @@ fs.rmSync(dist(), { recursive: true, force: true });
 const write = (p, html) => { fs.mkdirSync(path.dirname(dist(p)), { recursive: true }); fs.writeFileSync(dist(p), html); };
 const fix = (html, b) => html.replace(/(src|href)="\/(?!\/)/g, `$1="${b}`);
 const buildISO = new Date().toISOString();
-const resumeFile = site.resume && fs.existsSync(R('static', site.resume)) ? site.resume : '';
+// Resume PDF is stored base64-encoded in content/resume.pdf.b64 (text-only push channel)
+// and decoded into dist/ below, so the download button works without a binary in git.
+const resumeB64 = fs.existsSync(R('content/resume.pdf.b64')) ? fs.readFileSync(R('content/resume.pdf.b64'), 'utf8') : '';
+const resumeFile = site.resume && (resumeB64 || fs.existsSync(R('static', site.resume))) ? site.resume : '';
 if (site.resume && !resumeFile) console.warn(`note: resume "${site.resume}" not found in static/, so the download button is hidden`);
 if (resumeFile && !/\.pdf$/i.test(resumeFile)) console.warn('note: resume is not a .pdf file');
 const resumeName = site.name.trim().replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-Resume.pdf';
@@ -164,7 +167,7 @@ function page({ title, desc, depth = 0, base, main, aside, archive = false, acti
 <nav id="nav" aria-label="Main" hidden>${navItem('HOME', b, 'home')}${navItem('WORKS', `${b}works/`, 'works')}${navItem('BLOGS', `${b}blogs/`, 'blogs')}${navItem('CONTACT', `${b}contact/`, 'contact')}</nav><div class="site-search"><button class="btn search-toggle" id="search-toggle" type="button" aria-expanded="false" aria-controls="site-search-panel" aria-label="Open site search"><span class="search-glyph" aria-hidden="true"></span></button><div class="search-panel" id="site-search-panel" hidden><label class="sr-only" for="site-search-input">Search the whole website</label><input id="site-search-input" type="search" autocomplete="off" spellcheck="false" data-index="${b}search-index.json" aria-controls="site-search-results"></div></div></header>
 <main id="site-search-view" class="site-search-view" hidden><p class="search-status" id="site-search-status" role="status" aria-live="polite"></p><div class="search-results" id="site-search-results"></div></main>
 <div id="site-content" class="wrap${archive ? ' archive-wrap' : ''}${extraWrapClass ? ` ${extraWrapClass}` : ''}"><main id="main" class="${archive ? 'archive' : ''}">${main}</main>${!archive && aside ? `<aside aria-label="More from ${esc(site.name)}">${aside}</aside>` : ''}</div>
-<footer><div class="visitor">VISITOR NO. : <strong id="visitor-number">0000</strong></div><time class="clock" id="clock" aria-label="Current local time"></time></footer>
+<footer><span>${esc(site.name)} · ${esc(site.role)}</span><a href="${b}contact/">CONTACT</a></footer>
 <script src="${b}site.js?v=${assetVersion}" defer></script></body></html>`;
   return fix(html, b);
 }
@@ -205,18 +208,18 @@ ${site.education?.length ? `<h2>${esc(site.educationTitle || 'Education')}</h2>$
 
 // ---------- Works ----------
 write('works/index.html', page({
-  title: `Works | ${site.name}`, desc: `Projects by ${site.name}: post-quantum identity, authentication and crypto-agile SDK design.`, depth: 1, active: 'works', archive: true, path: 'works/',
+  title: `Works | ${site.name}`, desc: `Projects and research by ${site.name}: post-quantum identity, authentication, crypto-agile design and CTF infrastructure.`, depth: 1, active: 'works', archive: true, path: 'works/',
   main: `${crumbs('../', ['works', 'Works'])}<h1 class="archive-heading">Works</h1>${works.map(w => card(w, 'works', '../', false, true)).join('')}`,
 }));
 for (const w of works) {
   const repoUrl = /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/i.test(w.link || '') ? w.link : '';
-  if (!repoUrl) fail(`works/${w.file}: expected a GitHub repository URL in "link"`);
+  if (w.link && !repoUrl) fail(`works/${w.file}: expected a GitHub repository URL in "link"`);
   write(`works/${w.slug}/index.html`, page({
     title: `${w.title} | ${site.name}`, desc: w.summary, depth: 2, active: 'works', path: `works/${w.slug}/`, aside: side('../../', true, false),
     image: ogFor(w.image), imageAlt: w.imageAlt,
     main:
 `${crumbs('../../', ['works', 'Works'], w.title, `../../works/${w.slug}/`)}<h1 class="work-title">${esc(w.title)}</h1><div class="meta">${[['TECH STACK', w.stack], ['PROJECT TYPE', w.type], ['DURATION', w.duration], ['IMPACT', w.impact]].filter(x => x[1]).map(x => `<p><b>${x[0]} :</b> <span>${esc(x[1])}</span></p>`).join('')}</div>
-<p class="links"><a class="btn" href="${esc(repoUrl)}" rel="noopener noreferrer">GITHUB REPOSITORY</a></p>${w.image ? `<img class="cover" src="${esc(w.image)}" alt="${esc(w.imageAlt || `${w.title} preview`)}" decoding="async">` : ''}
+${repoUrl ? `<p class="links"><a class="btn" href="${esc(repoUrl)}" rel="noopener noreferrer">GITHUB REPOSITORY</a></p>` : ''}${w.image ? `<img class="cover" src="${esc(w.image)}" alt="${esc(w.imageAlt || `${w.title} preview`)}" decoding="async">` : ''}
 <p class="lead">${esc(w.summary)}</p><div class="prose">${md(w.body)}</div>`,
   }));
 }
@@ -254,7 +257,7 @@ for (const [index, x] of blogs.entries()) {
 write('contact/index.html', page({
   title: `Contact | ${site.name}`, desc: `Get in touch with ${site.name} about security engineering roles, post-quantum cryptography and collaboration.`, depth: 1, active: 'contact', path: 'contact/', extraWrapClass: 'contact-wrap',
   main:
-`${crumbs('../', ['contact', 'Contact'], null, null, 'contact-crumb')}<h1 class="sr-only">Contact</h1>
+`${crumbs('../', ['contact', 'Contact'], null, null, 'contact-crumb')}<h1>Contact</h1><p>For security engineering roles, post-quantum cryptography work or collaboration, email me directly or use the form — it opens your email app with the message ready to send.</p>
 <form id="cf" ${site.formAction ? `action="${esc(site.formAction)}" method="POST"` : `data-mailto="${esc(c.email)}"`}>
 <label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="6" required></textarea></label>${site.formAction ? '<input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">' : ''}<button class="btn" type="submit">SUBMIT!</button></form>
 <noscript><p>The form needs JavaScript. Email me directly at <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>.</p></noscript>
@@ -269,6 +272,7 @@ write('404.html', page({
 
 // ---------- static, admin, generated files ----------
 fs.cpSync(R('static'), dist(), { recursive: true });
+if (resumeB64 && site.resume) { fs.mkdirSync(path.dirname(dist(site.resume)), { recursive: true }); fs.writeFileSync(dist(site.resume), Buffer.from(resumeB64, 'base64')); }
 if (fs.existsSync(R('admin'))) fs.cpSync(R('admin'), dist('admin'), { recursive: true });
 fs.writeFileSync(dist('.nojekyll'), '');
 

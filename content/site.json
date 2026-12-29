@@ -6,40 +6,60 @@
   "photo": "/uploads/mudassir.jpg",
   "ogImage": "/uploads/og-default.png",
   "resume": "/uploads/Mudassir-Javed-Resume.pdf",
-  "description": "Security engineer specializing in post-quantum cryptography, secure authentication, and identity systems. Builder of ScatterID — a production-oriented PQC credential verification framework.",
+  "description": "Cybersecurity graduate focused on post-quantum cryptography migration and secure authentication. Builder of ScatterID, a self-audited capstone and reference implementation for post-quantum credential verification.",
   "about": [
-    "I'm Mudassir Javed, a security engineer who designs and hardens systems where cryptography meets real identity infrastructure.",
-    "I hold a BS in Cyber Security (KFUEIT, 2022–2026). My capstone, **ScatterID**, is an end-to-end post-quantum credential system built on FIPS 204 ML-DSA-65 signatures and salted SHA3-256 commitments. I performed a full self-audit, found and fixed real flaws, and published the code, documentation, and audit history. I finished Top 10 at a national-level CTF, built the scoring platform for my university’s CTF, and mentored 100+ students.",
-    "I am currently a Security Engineer at Rynex Security and am looking for information-security roles in banking and fintech where protecting customer identity and data is the core mission. If that describes your team, [get in touch](/contact/)."
+    "I'm Mudassir Javed, a cybersecurity graduate focused on post-quantum cryptography (PQC) migration and secure authentication.",
+    "I designed, built and self-audited **ScatterID**, a post-quantum credential verification system using NIST FIPS 204 ML-DSA-65, HashiCorp Vault key management and a Hyperledger Fabric ledger — exhibited at KFUEIT's 2nd Industrial Open House. I was a Top 10 finalist at the Ignite Regional CTF Hackathon, built the scoring platform for my university's CTF, and taught workshops to 100+ students.",
+    "I am currently a Security Engineer at Rynex Security, where I deployed the Rynex Eclipse CTF 2026 platform for about 100 participants. I am looking for a Junior Security Engineer role in post-quantum cryptography migration, ideally in banking or fintech. [Get in touch](/contact/)."
   ],
   "skillsTitle": "Technical Expertise",
   "skills": [
-    { "label": "Security", "value": "Applied cryptography, post-quantum cryptography (ML-DSA / liboqs), authentication & zero trust, security auditing, vulnerability assessment, network traffic analysis, digital forensics" },
-    { "label": "Languages", "value": "Python, TypeScript/Node.js, C/C++, x86 Assembly, Bash, SQL" },
-    { "label": "Tools & Platforms", "value": "Linux (Ubuntu, Kali), Docker, Git, Wireshark, Flask, Hyperledger Fabric (basics), HashiCorp Vault" },
-    { "label": "Coursework", "value": "Cryptography & Network Security, Applied Cryptology, Digital Forensics, Network Defense, Advanced Database Systems" }
+    {
+      "label": "Cryptography",
+      "value": "Post-quantum cryptography (ML-DSA, liboqs), applied cryptography, mutual TLS, key management"
+    },
+    {
+      "label": "Architecture",
+      "value": "System design, microservices, REST API design, data flows, trust boundaries, authentication, zero trust"
+    },
+    {
+      "label": "Deployment",
+      "value": "VPS setup and hardening, Docker Compose, GitHub Actions (CI/CD), Linux, Git, HashiCorp Vault"
+    },
+    {
+      "label": "Data",
+      "value": "SQL databases (PostgreSQL / MySQL), Hyperledger Fabric (basics)"
+    },
+    {
+      "label": "Security",
+      "value": "Security auditing, vulnerability assessment, network traffic analysis, Wireshark"
+    },
+    {
+      "label": "Programming",
+      "value": "Python, TypeScript/Node.js, Flask, SQL, Bash, C/C++"
+    }
   ],
   "experienceTitle": "Experience & Leadership",
   "experience": [
     {
       "title": "Security Engineer",
-      "org": "Rynex Security · Jun 2026 – Present · Hybrid",
-      "desc": "Applied security engineering focused on assessment, hardening, and secure system design."
+      "org": "Rynex Security · Jun 2026 – Present · Hybrid, Pakistan",
+      "desc": "Deployed Rynex Eclipse CTF 2026 on a hardened VPS with CTFd for about 100 participants; managed its users and challenges, customized the event theme, and handled server security and setup end to end. Also take part in planning the company's upcoming products and apps."
     },
     {
       "title": "Cyber Security Intern",
-      "org": "Digital Empowerment Network · Jul – Sep 2025 · Remote",
-      "desc": "Supported security operations and practical defensive work."
+      "org": "Digital Empowerment Network · Jul – Sep 2025 · Remote, Pakistan",
+      "desc": "Supported security operations and defensive work."
     },
     {
-      "title": "Executive Board Member & Infrastructure Lead",
-      "org": "Cybersecurity Society, KFUEIT · Multi-year",
-      "desc": "Designed and delivered recurring workshops and mini-CTF mentorship series on Linux, Bash and network traffic analysis for 100+ undergraduates. Served across all four club cabinets, owning event execution and technical infrastructure."
+      "title": "Multi-year Infrastructure Lead",
+      "org": "Cybersecurity Society, KFUEIT",
+      "desc": "Led infrastructure across four club cabinets. Taught Linux, Bash and network-traffic workshops to 100+ students."
     },
     {
       "title": "Platform Infrastructure Engineer",
-      "org": "University CTF & Hackathon",
-      "desc": "Built the scoring platform and authored web-exploitation and cryptography challenges used by competing teams."
+      "org": "University CTF, KFUEIT · 2026",
+      "desc": "Built the scoring platform; authored web-exploitation and cryptography challenges."
     }
   ],
   "educationTitle": "Education",
@@ -47,23 +67,34 @@
     {
       "title": "BS Cyber Security",
       "org": "Khwaja Fareed University of Engineering & IT (KFUEIT), 2022–2026",
-      "desc": "Cumulative GPA: 3.04 / 4.00"
+      "desc": "CGPA 3.04 / 4.00. Cryptography and Network Security, Applied Cryptology, Network Defense, Digital Forensics, Advanced Database Systems."
     }
   ],
   "extrasTitle": "Awards, Certifications & Training",
   "extras": [
-    { "label": "Award", "text": "Top 10 Finalist, Ignite Regional CTF Hackathon (cryptography, reverse engineering, network forensics)." },
-    { "label": "Exhibition", "text": "ScatterID exhibited at the 2nd Industrial Open House, KFUEIT." },
-    { "label": "Certification", "text": "ISC2 Certified in Cybersecurity (CC) — examination passed, 2026." },
-    { "label": "Training", "text": "NAVTTC (Govt. of Pakistan) Cyber Security & Digital Forensics course, Grade A (May–Aug 2023). Government-sponsored offensive-security training aligned with the CEH curriculum (training only)." },
-    { "label": "Practice", "text": "TryHackMe, OverTheWire (Bandit), picoCTF, Advent of Code." }
+    {
+      "label": "Award",
+      "text": "Top 10 Finalist, Ignite Regional CTF Hackathon."
+    },
+    {
+      "label": "Exhibition",
+      "text": "ScatterID exhibited at the 2nd Industrial Open House, KFUEIT."
+    },
+    {
+      "label": "Certification",
+      "text": "Certified PISF Associate (CPA), National CERT, Government of Pakistan — Nov 2026."
+    },
+    {
+      "label": "Training",
+      "text": "NAVTTC Cyber Security and Digital Forensics, Grade A, 2023 (CEH-aligned training, not an EC-Council certification)."
+    }
   ],
   "contact": {
     "email": "mudassirbhatti276@gmail.com",
     "github": "https://github.com/0x4rc4n3",
     "linkedin": "https://www.linkedin.com/in/0x4rc4n3",
     "website": "https://www.scatterid.tech/",
-    "phone": "",
+    "phone": "+92 311 6991342",
     "location": "Punjab, Pakistan"
   },
   "formAction": ""
