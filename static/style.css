@@ -265,3 +265,14 @@ body:has(#site-search-view:not([hidden])) .jump-path{display:none}
   .works-grid .work-card .ctitle{font-size:11px}
   .works-grid .work-card .impact{font-size:11.5px;line-height:1.45}
 }
+
+/* ---- desktop home: one column, jump path at right ---- */
+@media(min-width:901px){
+  .wrap.has-jump{display:block;max-width:1120px;padding-right:118px}
+  .wrap.has-jump aside{margin-top:10px}
+  .wrap.has-jump .aside-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .wrap.has-jump .aside-grid .work-card .ctitle{font-size:13px}
+  .jump-path{right:14px;width:88px;top:50%;height:min(640px,calc(100dvh - 140px));justify-content:space-between;padding:4px 0}
+  .jump-path:before{top:12px;bottom:12px}
+  .jump-label{width:88px;font-size:9px;padding:6px 2px}
+}
