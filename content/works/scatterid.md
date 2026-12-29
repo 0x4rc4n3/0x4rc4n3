@@ -5,6 +5,7 @@ order: 1
 image: /uploads/scatterid-card.svg
 stack: Python, TypeScript, ML-DSA-65 (FIPS 204), Hyperledger Fabric, HashiCorp Vault
 duration: Final-year capstone
+cardDesc: Self-audited PQC identity system.
 impact: Self-audited end-to-end PQC identity system; exhibited at KFUEIT Industrial Open House; public code, docs and audit history.
 link: https://github.com/0x4rc4n3/ScatterID
 website: https://www.scatterid.tech/

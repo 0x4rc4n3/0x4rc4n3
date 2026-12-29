@@ -4,7 +4,8 @@ type: DEPLOYED PLATFORM
 order: 5
 stack: CTFd, hardened VPS, Docker, Linux
 duration: Rynex Security, 2026
-impact: Jeopardy-style CTF platform deployed end to end for about 100 participants.
+cardDesc: CTF deployed end to end for about 100 participants.
+impact: Jeopardy-style CTF deployed end to end for about 100 participants.
 summary: Official Capture The Flag competition platform for Rynex Security — a customized CTFd deployment on a hardened VPS, run for about 100 participants.
 ---
 ## What I did

@@ -140,9 +140,9 @@ const thumb = (it, kind, cls) => {
     : /quantum/i.test(it.category || '') ? 'lattice' : 'book';
   return `<span class="thumb icon-thumb ${cls}" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${glyphs[key]}</g></svg></span>`;
 };
-const card = (it, kind, b, small, excerpt = false) => `<a class="card ${kind === 'blogs' ? 'blog-card' : 'work-card'}" href="${b}${kind}/${it.slug}/"${kind === 'blogs' ? ` data-slug="${esc(it.slug)}"` : ''}>${thumb(it, kind, small ? 's' : '')}<span class="ct"><span class="${small ? 'ctitle sm' : 'ctitle'}">${esc(it.title)}</span>${it.category || it.type ? `<span class="tag">${esc(it.category || it.type)}</span>` : ''}${excerpt && kind === 'works' && (it.impact || it.summary) ? `<span class="impact">${esc(it.impact || it.summary)}</span>` : excerpt && it.summary ? `<span class="excerpt">${esc(it.summary)}</span>` : ''}</span><span class="chev" aria-hidden="true">&gt;</span></a>`;
+const card = (it, kind, b, small, excerpt = false) => `<a class="card ${kind === 'blogs' ? 'blog-card' : 'work-card'}" href="${b}${kind}/${it.slug}/"${kind === 'blogs' ? ` data-slug="${esc(it.slug)}"` : ''}>${thumb(it, kind, small ? 's' : '')}<span class="ct"><span class="${small ? 'ctitle sm' : 'ctitle'}">${esc(it.title)}</span>${it.category || it.type ? `<span class="tag">${esc(it.category || it.type)}</span>` : ''}${excerpt && kind === 'works' && (it.cardDesc || it.impact || it.summary) ? `<span class="impact">${esc(it.cardDesc || it.impact || it.summary)}</span>` : excerpt && it.summary ? `<span class="excerpt">${esc(it.summary)}</span>` : ''}</span><span class="chev" aria-hidden="true">&gt;</span></a>`;
 const side = (b, showW = true, showB = true) =>
-  (showW ? `<h2>Latest Work</h2>${works.slice(0, 4).map(w => card(w, 'works', b)).join('')}<a class="btn sm" href="${b}works/">All Works &gt;</a>` : '') +
+  (showW ? `<h2>Latest Work</h2><div class="works-grid aside-grid">${works.slice(0, 4).map(w => card(w, 'works', b, false, true)).join('')}</div><a class="btn sm" href="${b}works/">All Works &gt;</a>` : '') +
   (showB && blogs.length ? `<h2 class="gap">Latest Blogs</h2>${blogs.slice(0, 4).map(x => card(x, 'blogs', b, true)).join('')}<a class="btn sm" href="${b}blogs/">All Blogs &gt;</a>` : '');
 
 function page({ title, desc, depth = 0, base, main, aside, archive = false, active = '', extraWrapClass = '', path: urlPath = '', image, imageAlt, type = 'website', jsonld = '', noindex = false, jump = '' }) {
@@ -210,7 +210,7 @@ ${site.education?.length ? `<h2 id="education">${esc(site.educationTitle || 'Edu
 // ---------- Works ----------
 write('works/index.html', page({
   title: `Works | ${site.name}`, desc: `Projects and research by ${site.name}: post-quantum identity, authentication, crypto-agile design and CTF infrastructure.`, depth: 1, active: 'works', archive: true, path: 'works/',
-  main: `${crumbs('../', ['works', 'Works'])}<h1 class="archive-heading">Works</h1>${works.map(w => card(w, 'works', '../', false, true)).join('')}`,
+  main: `${crumbs('../', ['works', 'Works'])}<h1 class="archive-heading">Works</h1><div class="works-grid">${works.map(w => card(w, 'works', '../', false, true)).join('')}</div>`,
 }));
 for (const w of works) {
   const repoUrl = /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/i.test(w.link || '') ? w.link : '';
