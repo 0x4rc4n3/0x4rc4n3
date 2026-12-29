@@ -228,13 +228,13 @@ footer a{padding:12px 6px}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #about,#skills,#experience,#education,#certifications{scroll-margin-top:84px}
-.jump-path{position:fixed;right:2px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:2px;padding:8px 0;width:60px}
+.jump-path{position:fixed;right:2px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:2px;padding:8px 0;width:66px}
 .jump-path:before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:14px;bottom:14px;width:2px;background:var(--ink);opacity:.55}
 .jump-path a{position:relative;display:flex;align-items:center;justify-content:center;min-height:38px;padding:4px 0;text-decoration:none}
-.jump-label{position:relative;z-index:1;width:54px;text-align:center;font:7px/1.3 var(--font-display);letter-spacing:0;padding:5px 2px;background:#dcdcdc;white-space:nowrap;border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);opacity:.88}
+.jump-label{position:relative;z-index:1;width:66px;text-align:center;font:700 7.5px/1.3 var(--font-body);letter-spacing:-.3px;padding:5px 1px;background:#dcdcdc;white-space:nowrap;border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);opacity:.88}
 .jump-dot{display:none}
 .jump-path a.active .jump-label{opacity:1;background:var(--ink);color:#e8e8e8;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 1px 1px 0 #555}
 body:has(#site-search-view:not([hidden])) .jump-path{display:none}
-@media(max-width:900px){.wrap.has-jump{padding-right:72px}.jump-path{top:150px;transform:none;height:min(580px,calc(100dvh - 185px));justify-content:space-between;padding:2px 0}.jump-path:before{top:10px;bottom:10px}}
-@media(min-width:901px){.wrap.has-jump{padding-right:88px}.jump-path{right:8px;opacity:.95}.jump-label{font-size:8px;width:58px}.jump-path{width:64px}}
+@media(max-width:900px){.wrap.has-jump{padding-right:70px}.jump-path{top:150px;transform:none;height:min(580px,calc(100dvh - 185px));justify-content:space-between;padding:2px 0}.jump-path:before{top:10px;bottom:10px}}
+@media(min-width:901px){.wrap.has-jump{padding-right:92px}.jump-path{right:8px;opacity:.95;width:82px}.jump-label{font-size:8.5px;width:82px}}
 @media print{.jump-path{display:none!important}}

@@ -191,7 +191,7 @@ const entry = e => `<p class="exp"><strong>${esc(e.title)} | ${esc(e.org)}</stro
 
 write('index.html', page({
   title: site.homeTitle || `${site.name} | ${site.role} Portfolio`, desc: site.description, depth: 0, active: 'home', path: '', aside: side('./'), extraWrapClass: 'has-jump',
-  jump: `<nav class="jump-path" aria-label="Jump to section">${[['about','ABOUT'],['skills','SKILLS'],['experience','EXP'],['education','EDU'],['certifications','CERTS']].map(([id,label]) => `<a href="#${id}" data-jump="${id}"><span class="jump-label">${label}</span></a>`).join('')}</nav>`,
+  jump: `<nav class="jump-path" aria-label="Jump to section">${[['about','ABOUT'],['skills','SKILLS'],['experience','EXPERIENCE'],['education','EDUCATION'],['certifications','CERTIFICATIONS']].map(([id,label]) => `<a href="#${id}" data-jump="${id}"><span class="jump-label">${label}</span></a>`).join('')}</nav>`,
   jsonld: ld({
     '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: SITE + '/', image: abs(site.photo), jobTitle: site.role, description: site.description,
     sameAs, alumniOf: { '@type': 'CollegeOrUniversity', name: 'Khwaja Fareed University of Engineering and IT' },
