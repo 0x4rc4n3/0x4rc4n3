@@ -308,3 +308,19 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:10;margin-top:0}
   .wrap.has-jump{padding-right:124px}
   .jump-path{right:24px}
 }
+
+/* ---- contact PC: two columns, fits without scrolling ---- */
+.contact-connect h2{margin-top:34px}
+@media(min-width:901px){
+  .contact-wrap{padding:22px 32px 24px}
+  .contact-wrap main{max-width:1180px}
+  .contact-wrap main>p{max-width:760px;margin-bottom:18px}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+  .contact-connect{padding-top:2px}
+  .contact-connect h2{margin:0 0 16px}
+  .contact-connect p{margin:0 0 14px;line-height:1.5;overflow-wrap:anywhere}
+  .contact-wrap label{margin-bottom:11px}
+}
+@media(max-width:900px){
+  .contact-grid{display:block}
+}
