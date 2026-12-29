@@ -164,7 +164,7 @@ function page({ title, desc, depth = 0, base, main, aside, archive = false, acti
 <link rel="stylesheet" href="${b}style.css?v=${assetVersion}">${jsonld}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"><button type="button" class="btn" id="mb" aria-expanded="false" aria-controls="nav">MENU</button></div>
-<nav id="nav" aria-label="Main" hidden>${navItem('HOME', b, 'home')}${navItem('WORKS', `${b}works/`, 'works')}${navItem('BLOGS', `${b}blogs/`, 'blogs')}${navItem('CONTACT', `${b}contact/`, 'contact')}</nav><div class="site-search"><button class="btn search-toggle" id="search-toggle" type="button" aria-expanded="false" aria-controls="site-search-panel" aria-label="Open site search"><span class="search-glyph" aria-hidden="true"></span></button><div class="search-panel" id="site-search-panel" hidden><label class="sr-only" for="site-search-input">Search the whole website</label><input id="site-search-input" type="search" autocomplete="off" spellcheck="false" data-index="${b}search-index.json" aria-controls="site-search-results"></div></div></header>
+<nav id="nav" aria-label="Main" hidden>${navItem('HOME', b, 'home')}${navItem('WORKS', `${b}works/`, 'works')}${navItem('BLOGS', `${b}blogs/`, 'blogs')}${navItem('CONTACT', `${b}contact/`, 'contact')}${resumeBtn('btn')}</nav><div class="site-search"><button class="btn search-toggle" id="search-toggle" type="button" aria-expanded="false" aria-controls="site-search-panel" aria-label="Open site search"><span class="search-glyph" aria-hidden="true"></span></button><div class="search-panel" id="site-search-panel" hidden><label class="sr-only" for="site-search-input">Search the whole website</label><input id="site-search-input" type="search" autocomplete="off" spellcheck="false" data-index="${b}search-index.json" aria-controls="site-search-results"></div></div></header>
 <main id="site-search-view" class="site-search-view" hidden><p class="search-status" id="site-search-status" role="status" aria-live="polite"></p><div class="search-results" id="site-search-results"></div></main>
 <div id="site-content" class="wrap${archive ? ' archive-wrap' : ''}${extraWrapClass ? ` ${extraWrapClass}` : ''}"><main id="main" class="${archive ? 'archive' : ''}">${main}</main>${!archive && aside ? `<aside aria-label="More from ${esc(site.name)}">${aside}</aside>` : ''}</div>
 ${jump}<footer><span>${esc(site.name)}</span><span class="visitor-count" id="visitor-count">VISITORS …</span></footer>
@@ -182,10 +182,8 @@ const sameAs = [c.github, c.linkedin, c.website].filter(Boolean);
 
 // ---------- Home ----------
 const homeLinks = [
-  `<a class="btn sm" href="./contact/">CONTACT</a>`,
   c.github && `<a class="btn sm" href="${esc(c.github)}" rel="noopener noreferrer">GITHUB</a>`,
   c.linkedin && `<a class="btn sm" href="${esc(c.linkedin)}" rel="noopener noreferrer">LINKEDIN</a>`,
-  resumeBtn(),
 ].filter(Boolean).join('');
 const entry = e => `<p class="exp"><strong>${esc(e.title)} | ${esc(e.org)}</strong>${e.desc ? `<br>${esc(e.desc)}` : ''}</p>`;
 
