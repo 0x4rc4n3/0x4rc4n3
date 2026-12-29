@@ -27,6 +27,8 @@ nav[hidden]{display:none}
 header nav .btn{padding:9px 8px}
 .btn{display:inline-block;font-size:var(--size-button);line-height:1.2;padding:3px 6px;color:var(--ink);text-decoration:none;cursor:pointer;background:#dcdcdc;border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:1px 1px 0 #bbb}
 .btn:hover,.card:hover{background:#e8e8e8}
+.card.current{border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#c2c2c2;box-shadow:inset 2px 2px 0 #8f8f8f,inset -1px -1px 0 #e2e2e2;transform:translate(1px,1px)}
+.card.current:hover{background:#c2c2c2}
 .btn:active,.btn.active{border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#c8c8c8;box-shadow:inset 1px 1px 0 #999,1px 1px 0 #bbb;transform:translate(1px,1px)}
 .btn.sm{font-size:12px;padding:2px 6px;margin-top:8px}
 .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #0099ff;outline-offset:2px}
@@ -268,11 +270,11 @@ body:has(#site-search-view:not([hidden])) .jump-path{display:none}
 
 /* ---- desktop home: one column, jump path at right ---- */
 @media(min-width:901px){
-  .wrap.has-jump{display:block;max-width:1120px;padding-right:124px}
+  .wrap.has-jump{display:block;max-width:1120px;padding-right:118px}
   .wrap.has-jump aside{margin-top:10px}
   .wrap.has-jump .aside-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .wrap.has-jump .aside-grid .work-card .ctitle{font-size:13px}
-  .jump-path{right:24px;width:88px;top:50%;height:70dvh;justify-content:space-between;padding:4px 0}
+  .jump-path{right:14px;width:88px;top:50%;height:min(640px,calc(100dvh - 140px));justify-content:space-between;padding:4px 0}
   .jump-path:before{top:12px;bottom:12px}
   .jump-label{width:88px;font-size:9px;padding:6px 2px}
 }
