@@ -44,7 +44,7 @@
     {
       "title": "Security Engineer",
       "org": "Rynex Security · Jun 2026 – Present · Hybrid, Pakistan",
-      "desc": "Deployed Rynex Eclipse CTF 2026 on a hardened VPS with CTFd for about 100 participants; managed its users and challenges, customized the event theme, and handled server security and setup end to end. Also take part in planning the company's upcoming products and apps."
+      "desc": "Handle server security and setup for Rynex's platforms, and take part in planning the company's upcoming products and apps."
     },
     {
       "title": "Cyber Security Intern",
@@ -57,9 +57,9 @@
       "desc": "Led infrastructure across four club cabinets. Taught Linux, Bash and network-traffic workshops to 100+ students."
     },
     {
-      "title": "Platform Infrastructure Engineer",
-      "org": "University CTF, KFUEIT · 2026",
-      "desc": "Built the scoring platform; authored web-exploitation and cryptography challenges."
+      "title": "Technical Lead, Rynex Eclipse CTF 2026",
+      "org": "Rynex Security · 2026",
+      "desc": "Owned the event's technical side end to end: built and customized the CTFd platform (Rynex theme, categories, challenges and teams), deployed it with Docker on a hardened VPS, and maintained the infrastructure for about 100 participants — users, challenges, email setup and server security."
     }
   ],
   "educationTitle": "Education",
