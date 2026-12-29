@@ -117,6 +117,12 @@
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
   };
+  links.forEach(function (a) {
+    a.addEventListener('click', function () {
+      links.forEach(function (x) { x.classList.toggle('active', x === a); });
+    });
+  });
+  addEventListener('hashchange', function () { setTimeout(setActive, 50); });
   var ticking = false;
   addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(function () { setActive(); ticking = false; }); }

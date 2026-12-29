@@ -163,7 +163,7 @@ function page({ title, desc, depth = 0, base, main, aside, archive = false, acti
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${b}style.css?v=${assetVersion}">${jsonld}</head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="bar"><button class="btn" id="mb" aria-expanded="false" aria-controls="nav">MENU</button></div>
+<header><div class="bar"><button type="button" class="btn" id="mb" aria-expanded="false" aria-controls="nav">MENU</button></div>
 <nav id="nav" aria-label="Main" hidden>${navItem('HOME', b, 'home')}${navItem('WORKS', `${b}works/`, 'works')}${navItem('BLOGS', `${b}blogs/`, 'blogs')}${navItem('CONTACT', `${b}contact/`, 'contact')}</nav><div class="site-search"><button class="btn search-toggle" id="search-toggle" type="button" aria-expanded="false" aria-controls="site-search-panel" aria-label="Open site search"><span class="search-glyph" aria-hidden="true"></span></button><div class="search-panel" id="site-search-panel" hidden><label class="sr-only" for="site-search-input">Search the whole website</label><input id="site-search-input" type="search" autocomplete="off" spellcheck="false" data-index="${b}search-index.json" aria-controls="site-search-results"></div></div></header>
 <main id="site-search-view" class="site-search-view" hidden><p class="search-status" id="site-search-status" role="status" aria-live="polite"></p><div class="search-results" id="site-search-results"></div></main>
 <div id="site-content" class="wrap${archive ? ' archive-wrap' : ''}${extraWrapClass ? ` ${extraWrapClass}` : ''}"><main id="main" class="${archive ? 'archive' : ''}">${main}</main>${!archive && aside ? `<aside aria-label="More from ${esc(site.name)}">${aside}</aside>` : ''}</div>
@@ -191,7 +191,7 @@ const entry = e => `<p class="exp"><strong>${esc(e.title)} | ${esc(e.org)}</stro
 
 write('index.html', page({
   title: site.homeTitle || `${site.name} | ${site.role} Portfolio`, desc: site.description, depth: 0, active: 'home', path: '', aside: side('./'), extraWrapClass: 'has-jump',
-  jump: `<nav class="jump-path" aria-label="Jump to section">${[['about','ABOUT'],['skills','SKILLS'],['experience','EXPERIENCE'],['education','EDUCATION'],['certifications','CERTIFICATIONS']].map(([id,label]) => `<a href="#${id}" data-jump="${id}"><span class="jump-label">${label}</span></a>`).join('')}</nav>`,
+  jump: `<nav class="jump-path" aria-label="Jump to section">${[['about','ABOUT'],['skills','SKILLS'],['experience','EXPERIENCE'],['education','EDUCATION'],['certifications','AWARDS']].map(([id,label]) => `<a href="#${id}" data-jump="${id}"><span class="jump-label">${label}</span></a>`).join('')}</nav>`,
   jsonld: ld({
     '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: SITE + '/', image: abs(site.photo), jobTitle: site.role, description: site.description,
     sameAs, alumniOf: { '@type': 'CollegeOrUniversity', name: 'Khwaja Fareed University of Engineering and IT' },
