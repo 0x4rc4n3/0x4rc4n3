@@ -278,3 +278,17 @@ body:has(#site-search-view:not([hidden])) .jump-path{display:none}
   .jump-path:before{top:12px;bottom:12px}
   .jump-label{width:88px;font-size:9px;padding:6px 2px}
 }
+
+/* ---- contact: compact so submit fits first view ---- */
+.contact-wrap{padding-top:22px}
+.contact-wrap .crumb{margin-bottom:12px}
+.contact-wrap h1{margin:0 0 10px}
+.contact-wrap main>p{margin-bottom:16px;line-height:1.55}
+.contact-wrap label{margin-bottom:12px}
+.contact-wrap input,.contact-wrap textarea{margin-top:6px;padding:8px 10px}
+.contact-wrap textarea{line-height:1.5}
+.contact-wrap h2.gap{margin-top:34px}
+@media(max-width:560px){
+  .contact-wrap{padding:20px 10px 44px}
+  .contact-wrap label{margin-bottom:11px}
+}
