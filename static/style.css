@@ -103,7 +103,7 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-templ
   .wrap,.archive-wrap,.contact-wrap{width:100%;max-width:1440px;padding:40px 32px 60px}
 }
 @media(max-width:560px){
-  :root{--size-body:15px;--size-page-heading:19px;--size-section-heading:19px;--size-name:19px;--size-button:19px;--size-form-label:19px;--size-control:15px;--size-blog-card-title:11px;--size-work-card-title:15px;--size-visitor:11px;--size-visitor-number:13px;--size-clock:10px}
+  :root{--size-body:15px;--size-page-heading:19px;--size-section-heading:19px;--size-name:19px;--size-button:19px;--size-form-label:19px;--size-control:15px;--size-blog-card-title:11px;--size-work-card-title:15px;--size-visitor:13px;--size-visitor-number:15px;--size-clock:12px}
   .bar{padding:12px 10px}
   .bar .btn{font-size:19px;padding:3px 6px}
   header nav{gap:10px;padding:12px 10px 16px}
@@ -323,4 +323,24 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:10;margin-top:0}
 }
 @media(max-width:900px){
   .contact-grid{display:block}
+}
+
+/* ---- desktop only: non-body text 2px smaller, standard/body unchanged ---- */
+@media(min-width:901px){
+  :root{--size-page-heading:20px;--size-section-heading:20px;--size-subheading:15px;--size-name:20px;--size-role:13px;--size-breadcrumb:clamp(7px,2.7vw,12px);--size-card-title:15px;--size-blog-card-title:12px;--size-work-card-title:15px;--size-small-card-title:10px;--size-tag:8px;--size-meta:10px;--size-form-label:15px;--size-button:18px;--size-visitor:13px;--size-visitor-number:15px;--size-clock:12px}
+  .btn.sm{font-size:10px}
+  .chips .btn.sm{font-size:8px}
+  .finder-label{font-size:10px}
+  .finder-status,.site-search-view .search-status{font-size:8px}
+  .date{font-size:12px}
+  .chev{font-size:16px}
+  .jump-label{font-size:7px}
+  .works-grid .work-card .ctitle{font-size:12px}
+  .works-grid .work-card .tag{font-size:7px}
+  .aside-grid .work-card .ctitle{font-size:9px}
+  .wrap.has-jump .aside-grid .work-card .ctitle{font-size:11px}
+  .site-result-kind{font-size:6px}
+  .site-result-category{font-size:7px}
+  .site-result-title{font-size:8px}
+  .skip{font-size:10px}
 }
