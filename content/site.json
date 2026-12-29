@@ -1,6 +1,6 @@
 {
   "name": "Mudassir Javed",
-  "role": "Security Engineer",
+  "role": "Security Engineer, Rynex · CyberSec Intern, VirtueNetz",
   "url": "https://0x4rc4n3.vercel.app",
   "homeTitle": "Mudassir Javed | Security Engineer · Post-Quantum Cryptography",
   "photo": "/uploads/mudassir.jpg",
@@ -9,8 +9,8 @@
   "description": "Cybersecurity graduate focused on post-quantum cryptography migration and secure authentication. Builder of ScatterID, a self-audited capstone and reference implementation for post-quantum credential verification.",
   "about": [
     "I'm Mudassir Javed, a cybersecurity graduate focused on post-quantum cryptography (PQC) migration and secure authentication.",
-    "I designed, built and self-audited **ScatterID**, a post-quantum credential verification system using NIST FIPS 204 ML-DSA-65, HashiCorp Vault key management and a Hyperledger Fabric ledger — exhibited at KFUEIT's 2nd Industrial Open House. I was a Top 10 finalist at the Ignite Regional CTF Hackathon, built the scoring platform for my university's CTF, and taught workshops to 100+ students.",
-    "I am currently a Security Engineer at Rynex Security, where I deployed the Rynex Eclipse CTF 2026 platform for about 100 participants. I am looking for a Junior Security Engineer role in post-quantum cryptography migration, ideally in banking or fintech. [Get in touch](/contact/)."
+    "I designed, built and self-audited **ScatterID**, a post-quantum credential verification system using NIST FIPS 204 ML-DSA-65, HashiCorp Vault key management and a Hyperledger Fabric ledger — exhibited at KFUEIT's 2nd Industrial Open House. I was a Top 10 finalist at the Ignite Regional CTF Hackathon and taught workshops to 100+ students.",
+    "I am currently a Security Engineer at Rynex Security, where I deployed the Rynex Eclipse CTF 2026 platform for about 100 participants, and a CyberSec Intern at VirtueNetz. I am looking for a Junior Security Engineer role in post-quantum cryptography migration, ideally in banking or fintech. [Get in touch](/contact/)."
   ],
   "skillsTitle": "Technical Expertise",
   "skills": [
@@ -45,6 +45,11 @@
       "title": "Security Engineer",
       "org": "Rynex Security · Jun 2026 – Present · Hybrid, Pakistan",
       "desc": "Handle server security and setup for Rynex's platforms, and take part in planning the company's upcoming products and apps."
+    },
+    {
+      "title": "CyberSec Intern",
+      "org": "VirtueNetz · Present",
+      "desc": "Cyber security internship, alongside my Security Engineer role at Rynex Security."
     },
     {
       "title": "Cyber Security Intern",
