@@ -292,3 +292,5 @@ body:has(#site-search-view:not([hidden])) .jump-path{display:none}
   .contact-wrap{padding:20px 10px 44px}
   .contact-wrap label{margin-bottom:11px}
 }
+
+.visitor-count{padding:12px 6px;white-space:nowrap}
